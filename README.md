@@ -25,11 +25,34 @@ talab qilinmaydi — oddiy umumiy PHP hostingda ham ishlaydi.
 ## Lokalda ishga tushirish
 
 ```bash
-php -S 0.0.0.0:8080 -t .
+./start.sh
+# yoki: php -S 0.0.0.0:8080 -t .
 ```
 
 Brauzerda <http://localhost:8080> ni oching. Boshqa qurilma/oyna ham
 shu manzilga kirib xonaga qo'shilishi mumkin.
+
+
+## Cursor IDE ichida Preview
+
+```bash
+./start.sh
+# yoki: php -S 0.0.0.0:8080 -t .
+```
+
+Keyin Cursor'da:
+
+1. **Command Palette** (`Ctrl+Shift+P`) → **Simple Browser: Show**
+2. Manzil: `http://localhost:8080/`
+
+Yoki **Tasks: Run Task** → **Poyga: Start Server** (terminal ochiq qolsin).
+
+Remote / Cloud Agent: pastidagi **PORTS** panelida `8080` → **Open in Browser**.
+
+> `ERR_CONNECTION_REFUSED` = server ishlamayapti. Avval `./start.sh` yoki task ni
+> ishga tushiring. `/?room=KOD` dagi `KOD` faqat misol — haqiqiy 4 harfli kod kerak.
+
+> Ikki o'yinchi: bir oynada xona oching, ikkinchisida `?room=ABCD` bilan qo'shiling.
 
 ## Faylni quvnoq.biz ga joylash
 
