@@ -4,38 +4,46 @@
     {
       "label": "Poyga: Start Server",
       "type": "shell",
-      "command": "php -S 0.0.0.0:8080 -t ${workspaceFolder}",
+      "command": "bash ${workspaceFolder}/start.sh",
       "isBackground": true,
       "problemMatcher": {
         "owner": "php",
         "pattern": { "regexp": "^$" },
         "background": {
           "activeOnStart": true,
-          "beginsPattern": "^\\[",
+          "beginsPattern": ".",
           "endsPattern": "Development Server \\(http://"
         }
       },
       "presentation": {
-        "reveal": "silent",
+        "reveal": "always",
         "panel": "dedicated",
-        "group": "poyga"
+        "group": "poyga",
+        "clear": true
       }
     },
     {
       "label": "Poyga: Open Preview",
-      "type": "vscode",
-      "command": "simpleBrowser.show",
-      "args": ["http://localhost:8080/"],
-      "problemMatcher": []
+      "type": "shell",
+      "command": "echo 'Open Simple Browser: Ctrl+Shift+P → Simple Browser: Show → http://localhost:8080/' && sleep 1",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
     },
     {
       "label": "Poyga: Preview (server + browser)",
-      "dependsOn": ["Poyga: Start Server", "Poyga: Open Preview"],
+      "dependsOn": ["Poyga: Start Server"],
       "dependsOrder": "sequence",
       "problemMatcher": [],
       "group": {
         "kind": "test",
         "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
       }
     }
   ]
